@@ -42,7 +42,101 @@ body{font-family:'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif;color
 
 </div>
 <script>
-/* Small-CSP MG progress page. Opened from the CleverTap Home card as index.html?cspId={{ Profile.cspId }}.
+/* ═══ WIOM sheet tracker v2 (sheet-event-tracking skill). Hosted page: uid from ?cspId=. SHEET_URL REPLACE_ME = off. ═══ */
+var SHEET_URL  = 'https://script.google.com/macros/s/REPLACE_ME/exec';
+var SHEET_PAGE = 'smallmg_progress';
+var SHEET_FLOW = 'SMALLMG_PROGRESS';
+var SHEET_UID_ELS = '';
+var SHEET_SCREEN_SEL = '';
+var SHEET_LANG = 'hi';
+
+var SHEET_WS = new RegExp('^[' + String.fromCharCode(9, 10, 13, 32, 160) + ']+|[' + String.fromCharCode(9, 10, 13, 32, 160) + ']+$', 'g');
+var SHEET_Q = (function(){
+  var out = {}, m, re = /[?&#]([a-zA-Z0-9_-]+)=([^&#]*)/g, s = location.search + location.hash, v;
+  while ((m = re.exec(s))) {
+    try { v = decodeURIComponent(m[2].replace(/[+]/g, ' ')); } catch (e) { v = m[2]; }
+    out[m[1].toLowerCase().replace(/[_-]/g, '')] = v;
+  }
+  return out;
+})();
+function sheetClean(v){
+  v = String(v == null ? '' : v).replace(SHEET_WS, '');
+  if (!v || v.toLowerCase() === 'default' || v.indexOf('{') >= 0 || v.indexOf('%7B') >= 0) return '';
+  return v.substring(0, 80);
+}
+function sheetFromEls(ids){
+  var a = String(ids || '').split(','), i, el, v;
+  for (i = 0; i < a.length; i++) {
+    el = a[i] ? document.getElementById(a[i].replace(SHEET_WS, '')) : null;
+    v = el ? sheetClean(el.textContent) : '';
+    if (v) return v;
+  }
+  return '';
+}
+var SHEET_UID = sheetFromEls(SHEET_UID_ELS)
+  || sheetClean(SHEET_Q.cspid || SHEET_Q.csp || SHEET_Q.uid || SHEET_Q.userid || SHEET_Q.id)
+  || 'unknown';
+var SHEET_APP = String(SHEET_Q.app || '').toUpperCase();
+if (SHEET_APP !== 'TECH' && SHEET_APP !== 'CSP') SHEET_APP = 'CSP';
+var SHEET_OID = (function(){
+  var s = '';
+  try { s = Math.random().toString(36).substring(2, 8); } catch (e) {}
+  return (+new Date()).toString(36) + (s || 'xxxxxx');
+})();
+var SHEET_ONCE = {};
+var SHEET_OK = SHEET_URL.indexOf('https://script.google.com/macros/s/') === 0
+  && SHEET_URL.slice(-5) === '/exec' && SHEET_URL.length > 70 && !SHEET_Q.preview;
+
+function sheetBeacon(url){
+  function viaImage(){ try { new Image().src = url; return true; } catch (e) { return false; } }
+  function viaXhr(){ try { var x = new XMLHttpRequest(); x.open('GET', url, true); x.send(); return true; } catch (e) { return false; } }
+  if (typeof fetch === 'function') {
+    try { fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true }).catch(function(){ if (!viaImage()) viaXhr(); }); return; } catch (e) {}
+  }
+  if (!viaImage()) viaXhr();
+}
+function sheetScreen(){
+  if (SHEET_SCREEN_SEL) {
+    try { var el = document.querySelector(SHEET_SCREEN_SEL); if (el && el.id) return el.id.substring(0, 40); } catch (e) {}
+  }
+  return String(location.hash || '').replace(/^#/, '').substring(0, 40) || 'main';
+}
+function sheet(event, extra, text){
+  if (!SHEET_OK) return;
+  sheetBeacon(SHEET_URL
+    + '?flow='   + encodeURIComponent(SHEET_FLOW)
+    + '&event='  + encodeURIComponent(event)
+    + '&uid='    + encodeURIComponent(SHEET_UID)
+    + '&app='    + encodeURIComponent(SHEET_APP)
+    + '&page='   + encodeURIComponent(SHEET_PAGE)
+    + '&screen=' + encodeURIComponent(sheetScreen())
+    + '&lang='   + encodeURIComponent(SHEET_LANG)
+    + '&oid='    + encodeURIComponent(SHEET_OID)
+    + '&x='      + encodeURIComponent(extra == null ? '' : String(extra).substring(0, 300))
+    + '&txt='    + encodeURIComponent(text == null ? '' : String(text).substring(0, 500))
+    + '&t='      + (+new Date()));
+}
+function sheetOnce(event, extra, text){ if (SHEET_ONCE[event]) return; SHEET_ONCE[event] = 1; sheet(event, extra, text); }
+function sheetThen(event, fn, extra, text){
+  sheet(event, extra, text);
+  setTimeout(function(){ try { fn(); } catch (e) {} }, 180);
+}
+function sheetLang(l){ SHEET_LANG = l; sheet('lang', l); }
+
+document.addEventListener('click', function(e){
+  var el = e.target;
+  while (el && el.nodeType === 1 && !el.getAttribute('data-sheet')) el = el.parentNode;
+  if (!el || el.nodeType !== 1) return;
+  if (el.getAttribute('aria-disabled') === 'true' || (' ' + (el.className || '') + ' ').indexOf(' off ') >= 0) return;
+  var ev = el.getAttribute('data-sheet'), x = el.getAttribute('data-sheet-x');
+  if (el.hasAttribute('data-sheet-once')) sheetOnce(ev, x); else sheet(ev, x);
+}, true);
+
+window.addEventListener('hashchange', function(){ sheet('screen'); }, false);
+sheet('view');
+/* ═══ end sheet tracker ═══ */
+
+/* Small-CSP MG progress page. Opened from the CleverTap Home card as index.html?cspId=(the CT profile cspId).
    Reads data.json (refreshed hourly by refresh.py). No CleverTap bridge here: plain page. */
 var DATA_URL='data.json';
 var lang='hi',D=null,ME=null,ID='';
@@ -142,10 +236,10 @@ function render(){
      '<div class="cell"><span class="l">'+t.dpay+'</span><span class="v">'+fmtD(m.payout_day)+'</span></div></div>';
   app.innerHTML=h;
 }
-function toggleLang(){lang=lang==='hi'?'en':'hi';render()}
+function toggleLang(){lang=lang==='hi'?'en':'hi';render();sheetLang(lang)}
 ID=getId();
 var x=new XMLHttpRequest();x.open('GET',DATA_URL+'?t='+Date.now());
-x.onload=function(){try{D=JSON.parse(x.responseText);ME=ID?(D.csps[ID]||null):null}catch(e){D={updated_at:'—',csps:{}}}render()};
+x.onload=function(){try{D=JSON.parse(x.responseText);ME=ID?(D.csps[ID]||null):null}catch(e){D={updated_at:'—',csps:{}}}render();sheet('screen',ME?(ME.status==='accepted'?ME.phase+',need='+ME.need_more:ME.status):(ID?'not_in_cohort':'no_id'))};
 x.onerror=function(){D={updated_at:'—',csps:{}};render()};
 x.send();render();
 </script>
