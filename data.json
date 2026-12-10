@@ -1,0 +1,134 @@
+{
+ "csps": {
+  "a0a7a0": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0a7f7": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b5n8": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b5q6": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b6e6": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6g6": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b6g9": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6h9": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6k9": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6l0": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6m0": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6o5": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6q8": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b6u7": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b7d8": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b7i7": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b7j4": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b8o7": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b8r1": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b8u6": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b8z3": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b8z4": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b9a6": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b9i9": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b9m8": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0b9q0": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b9x3": {
+   "rate": 300,
+   "status": "not_accepted"
+  },
+  "a0b9z9": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0c0e2": {
+   "rate": 750,
+   "status": "not_accepted"
+  },
+  "a0c0h1": {
+   "rate": 300,
+   "status": "not_accepted"
+  }
+ },
+ "offer_last_day": "2026-12-13",
+ "rules": {
+  "grace_days": 3,
+  "guarantee": 7500,
+  "min_bookings": 5,
+  "payout_day": 34,
+  "target": 0.6,
+  "window_days": 30
+ },
+ "updated_at": "2026-12-10 16:51"
+}

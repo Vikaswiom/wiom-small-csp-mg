@@ -1,0 +1,19 @@
+name: refresh-data
+on:
+  schedule: [{cron: "5 * * * *"}]   # hourly, :05 UTC
+  workflow_dispatch: {}
+permissions: {contents: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python3 refresh.py
+        env:
+          METABASE_API_KEY: ${{ secrets.METABASE_API_KEY }}
+          ACCEPT_CSV_URL: ${{ secrets.ACCEPT_CSV_URL }}
+      - run: |
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add data.json; git diff --cached --quiet || git commit -m "refresh data [skip ci]"; git push

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>₹7,500 ऑफ़र — आपकी प्रगति</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans Devanagari','Nirmala UI','Segoe UI',sans-serif;color:#1A1426;background:radial-gradient(120% 40% at 50% 0,#FFE3F3 0,#FFF6FB 45%,#fff 80%) no-repeat,#fff;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.kick{font-size:14px;font-weight:700;color:#D9008D}
+.toggle{border:0;background:#E8E4F0;color:#665E75;font:inherit;font-size:13px;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer}
+.hero{background:#fff;border:1px solid #F0EAF4;border-radius:22px;padding:20px 18px;box-shadow:0 8px 22px rgba(26,20,38,.06);text-align:center;margin-bottom:12px}
+.big{font-size:clamp(44px,15vw,60px);font-weight:800;line-height:1.05;color:#D9008D;letter-spacing:-.02em}
+.big.ok{color:#008043}
+.hl1{font-size:19px;font-weight:800;line-height:1.4;margin-top:6px}
+.hl2{font-size:15px;color:#665E75;line-height:1.55;margin-top:6px}
+.bar{position:relative;height:16px;background:#F3EFF6;border-radius:999px;margin:18px 0 8px;overflow:visible}
+.fill{height:100%;background:#D9008D;border-radius:999px;transition:width .6s ease}
+.fill.ok{background:#008043}
+.mark{position:absolute;top:-6px;bottom:-6px;width:3px;background:#1A1426;border-radius:2px}
+.barlbl{display:flex;justify-content:space-between;font-size:13px;color:#665E75;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.cell{background:#fff;border:1px solid #F0EAF4;border-radius:16px;padding:13px 14px}
+.cell .l{display:block;font-size:13px;color:#665E75;font-weight:600;line-height:1.4}
+.cell .v{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.card{background:#fff;border:1px solid #F0EAF4;border-radius:18px;padding:14px 16px;margin-bottom:12px;font-size:15.5px;line-height:1.6}
+.card b{font-weight:800}
+.money .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0}
+.money .row+.row{border-top:1px solid #F3EFF6}
+.money .row span:last-child{font-weight:800;white-space:nowrap}
+.warn{background:#FFF6E5;border:1.5px solid #F5C26B;color:#5A3B00;font-weight:700}
+.good{background:#E1FAED;border:1.5px solid #8ED9B0;color:#0B4D2C;font-weight:700}
+.dates{display:flex;gap:8px;margin-bottom:12px}
+.dates .cell{flex:1;text-align:center;padding:10px 6px}
+.dates .v{font-size:16px;white-space:nowrap}
+.foot{text-align:center;font-size:12.5px;color:#8A8299;margin-top:8px;line-height:1.6}
+.hide{display:none!important}
+</style></head><body><div class="wrap">
+
+<div class="top"><span class="kick" data-k="kick">₹7,500 ऑफ़र · आपकी प्रगति</span><button class="toggle" type="button" onclick="toggleLang()" id="tg">English</button></div>
+<div id="app"><div class="hero"><div class="hl2" data-k="loading">लोड हो रहा है…</div></div></div>
+<div class="foot" id="foot"></div>
+
+</div>
+<script>
+/* Small-CSP MG progress page. Opened from the CleverTap Home card as index.html?cspId={{ Profile.cspId }}.
+   Reads data.json (refreshed hourly by refresh.py). No CleverTap bridge here: plain page. */
+var DATA_URL='data.json';
+var lang='hi',D=null,ME=null,ID='';
+var MON_HI=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+var MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var T={
+ hi:{kick:'₹7,500 ऑफ़र · आपकी प्रगति',loading:'लोड हो रहा है…',toggle:'English',
+  noid:'आपकी पहचान नहीं मिली',noid2:'ऐप से दोबारा खोलें। दिक्कत रहे तो हमें कॉल करें।',
+  notin:'आप इस ऑफ़र में नहीं हैं',notin2:'यह ऑफ़र कुछ चुने हुए पार्टनर के लिए है।',
+  na:'आपने अभी ऑफ़र नहीं लिया',na2:function(d){return 'यह ऑफ़र '+d+' तक खुला है। होम पर ऑफ़र खोलें और "हाँ, ऑफ़र लें" दबाएं।'},
+  na_closed:'ऑफ़र लेने की आखिरी तारीख निकल गई',na_closed2:'इंस्टॉल की कमाई पहले की तरह मिलती रहेगी।',
+  more:'और इंस्टॉल चाहिए',more1:function(n){return '60% के लिए अभी '+n+' और इंस्टॉल करें'},
+  reached:'60% पूरा!',reached1:'बहुत बढ़िया। नई बुकिंग आएगी तो लक्ष्य थोड़ा बढ़ेगा, इंस्टॉल करते रहें।',
+  moving:'हर नई बुकिंग के साथ लक्ष्य बढ़ता है, इसलिए हर बुकिंग का जवाब दें।',
+  bar_l:function(i,b){return i+' इंस्टॉल / '+b+' बुकिंग'},bar_r:function(n){return 'लक्ष्य: '+n},
+  c_book:'बुकिंग मिलीं',c_inst:'इंस्टॉल हुए',c_need:'60% = कुल इंस्टॉल',c_days:'दिन बाकी',
+  m_title:'पैसों का हिसाब',m_earn:'इंस्टॉल की कमाई (अब तक)',m_rate:function(r){return '₹'+fmtN(r)+' प्रति इंस्टॉल'},
+  m_g:'60% पूरा होने पर कमाई कम से कम',m_top:'60% पर हम ऊपर से देंगे',m_top0:'₹0',m_top0n:'60% पर आपकी कमाई वैसे ही ₹7,500 से ज़्यादा होगी।',
+  min:function(n){return 'अभी तक 5 से कम बुकिंग मिली हैं। गारंटी के लिए 30 दिन में कम से कम 5 बुकिंग चाहिए — '+n+' और।'},
+  rule:'मना की गई या बिना जवाब छूटी बुकिंग भी गिनी जाती है।',
+  d1:'शुरू',d30:'आखिरी दिन',dpay:'पेमेंट',
+  grace:function(d){return '30 दिन पूरे। '+d+' तक पूरे हुए इंस्टॉल भी गिने जाएंगे, अगर बुकिंग 30 दिन के अंदर मिली थी।'},
+  closed_ok:function(a,d){return 'आपने 60% पूरा किया। '+d+' को आपकी कमाई कम से कम ₹7,500 होगी'+(a>0?' — हम ₹'+fmtN(a)+' ऊपर से देंगे।':'।')},
+  closed_no:'इस बार 60% पूरा नहीं हुआ। इंस्टॉल की कमाई पहले की तरह मिलेगी।',
+  closed_min:'30 दिन में 5 से कम बुकिंग मिलीं, इसलिए गारंटी लागू नहीं। इंस्टॉल की कमाई पहले की तरह मिलेगी।',
+  upd:function(t){return 'आखिरी अपडेट: '+t+' · हर घंटे अपडेट होता है'}},
+ en:{kick:'₹7,500 offer · your progress',loading:'Loading…',toggle:'हिन्दी',
+  noid:'We could not find your ID',noid2:'Open this again from the app. Call us if it still fails.',
+  notin:'You are not in this offer',notin2:'This offer is for selected partners.',
+  na:'You have not taken the offer yet',na2:function(d){return 'The offer is open until '+d+'. Open it on Home and tap "Yes, take the offer".'},
+  na_closed:'The last date to take the offer has passed',na_closed2:'You keep earning for every install as before.',
+  more:'more installs needed',more1:function(n){return 'Install '+n+' more to reach 60%'},
+  reached:'60% reached!',reached1:'Well done. New bookings raise the target a little, so keep installing.',
+  moving:'Every new booking raises the target, so answer every booking.',
+  bar_l:function(i,b){return i+' installs / '+b+' bookings'},bar_r:function(n){return 'Target: '+n},
+  c_book:'Bookings given',c_inst:'Installs done',c_need:'60% = installs',c_days:'Days left',
+  m_title:'The money',m_earn:'Install earnings (so far)',m_rate:function(r){return '₹'+fmtN(r)+' per install'},
+  m_g:'Earnings at 60%, at least',m_top:'We add on top at 60%',m_top0:'₹0',m_top0n:'At 60%, your install earnings are already above ₹7,500.',
+  min:function(n){return 'Fewer than 5 bookings so far. The guarantee needs at least 5 bookings in 30 days — '+n+' more.'},
+  rule:'Declined or unanswered bookings also count.',
+  d1:'Started',d30:'Last day',dpay:'Payment',
+  grace:function(d){return '30 days done. Installs finished by '+d+' still count, if the booking came within the 30 days.'},
+  closed_ok:function(a,d){return 'You reached 60%. On '+d+' your earnings will be at least ₹7,500'+(a>0?' — we add ₹'+fmtN(a)+'.':'.')},
+  closed_no:'You did not reach 60% this time. You keep your install earnings as before.',
+  closed_min:'Fewer than 5 bookings in the 30 days, so the guarantee does not apply. You keep your install earnings.',
+  upd:function(t){return 'Last updated: '+t+' · updates every hour'}}
+};
+function fmtN(n){return String(n).replace(/(\d)(?=(\d{3})+$)/,'$1,')}
+function fmtD(s){if(!s)return '—';var p=s.split('-'),m=+p[1]-1,d=+p[2];return lang==='hi'?d+' '+MON_HI[m]:d+' '+MON_EN[m]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function getId(){
+  var q=location.search+'&'+location.hash.replace('#','&'),m=q.match(/[?&](?:cspId|csp_id|cspid|csp)=([^&]*)/i);
+  var v=m?decodeURIComponent(m[1]).replace(/^\s+|\s+$/g,''):'';
+  if(!v||v==='default'||v==='unknown'||v.charAt(0)==='{')return '';
+  return v.toLowerCase();
+}
+function msg(a,b){return '<div class="hero"><div class="hl1">'+a+'</div><div class="hl2">'+b+'</div></div>'}
+function render(){
+  var t=T[lang],h='',app=document.getElementById('app');
+  document.getElementById('tg').textContent=t.toggle;
+  document.querySelector('[data-k=kick]').textContent=t.kick;
+  document.documentElement.lang=lang;
+  if(!D){app.innerHTML=msg(t.loading,'');return}
+  document.getElementById('foot').textContent=t.upd(D.updated_at);
+  if(!ID){app.innerHTML=msg(t.noid,t.noid2);return}
+  if(!ME){app.innerHTML=msg(t.notin,t.notin2);return}
+  if(ME.status!=='accepted'){
+    var today=new Date(),last=new Date(D.offer_last_day+'T23:59:59+05:30');
+    app.innerHTML=today>last?msg(t.na_closed,t.na_closed2):msg(t.na,t.na2(fmtD(D.offer_last_day)));return;
+  }
+  var m=ME,ok=m.bookings>0&&m.need_more===0&&m.min_bookings_met;
+  if(m.phase==='closed'){
+    var line=!m.min_bookings_met?t.closed_min:(m.passed_so_far?t.closed_ok(m.topup_if_passed_now||0,fmtD(m.payout_day)):t.closed_no);
+    h+='<div class="card '+(m.passed_so_far&&m.min_bookings_met?'good':'warn')+'">'+line+'</div>';
+  }else{
+    h+='<div class="hero">';
+    if(ok){h+='<div class="big ok">✓</div><div class="hl1">'+t.reached+'</div><div class="hl2">'+t.reached1+'</div>'}
+    else{h+='<div class="big">'+m.need_more+'</div><div class="hl1">'+(m.bookings?t.more1(m.need_more):t.more)+'</div>'+(m.phase==='running'?'<div class="hl2">'+t.moving+'</div>':'')}
+    var pct=m.bookings?Math.min(100,100*m.installs/m.bookings):0;
+    h+='<div class="bar"><div class="fill'+(ok?' ok':'')+'" style="width:'+pct.toFixed(1)+'%"></div><div class="mark" style="left:calc(60% - 1px)"></div></div>';
+    h+='<div class="barlbl"><span>'+t.bar_l(m.installs,m.bookings)+'</span><span>'+t.bar_r(m.need_total)+'</span></div></div>';
+    if(m.phase==='grace')h+='<div class="card warn">'+t.grace(fmtD(m.grace_last_day))+'</div>';
+  }
+  h+='<div class="grid"><div class="cell"><span class="l">'+t.c_book+'</span><span class="v">'+m.bookings+'</span></div>'+
+     '<div class="cell"><span class="l">'+t.c_inst+'</span><span class="v">'+m.installs+'</span></div>'+
+     '<div class="cell"><span class="l">'+t.c_need+'</span><span class="v">'+m.need_total+'</span></div>'+
+     '<div class="cell"><span class="l">'+t.c_days+'</span><span class="v">'+m.days_left+'</span></div></div>';
+  if(!m.min_bookings_met&&m.phase!=='closed')h+='<div class="card warn">'+t.min(m.bookings_short)+'</div>';
+  if(m.phase==='running')h+='<div class="card warn">'+t.rule+'</div>';
+  var topAtTarget=Math.max(0,7500-m.need_total*m.rate);
+  h+='<div class="card money"><b>'+t.m_title+'</b>'+
+     '<div class="row"><span>'+t.m_earn+'<br><small style="color:#665E75">'+t.m_rate(m.rate)+'</small></span><span>₹'+fmtN(m.earnings)+'</span></div>'+
+     '<div class="row"><span>'+t.m_g+'</span><span>₹7,500</span></div>'+
+     (m.phase!=='closed'?'<div class="row"><span>'+t.m_top+(topAtTarget>0?'':'<br><small style="color:#665E75">'+t.m_top0n+'</small>')+'</span><span>'+(topAtTarget>0?'₹'+fmtN(topAtTarget):t.m_top0)+'</span></div>':'')+'</div>';
+  h+='<div class="dates"><div class="cell"><span class="l">'+t.d1+'</span><span class="v">'+fmtD(m.day1)+'</span></div>'+
+     '<div class="cell"><span class="l">'+t.d30+'</span><span class="v">'+fmtD(m.last_day)+'</span></div>'+
+     '<div class="cell"><span class="l">'+t.dpay+'</span><span class="v">'+fmtD(m.payout_day)+'</span></div></div>';
+  app.innerHTML=h;
+}
+function toggleLang(){lang=lang==='hi'?'en':'hi';render()}
+ID=getId();
+var x=new XMLHttpRequest();x.open('GET',DATA_URL+'?t='+Date.now());
+x.onload=function(){try{D=JSON.parse(x.responseText);ME=ID?(D.csps[ID]||null):null}catch(e){D={updated_at:'—',csps:{}}}render()};
+x.onerror=function(){D={updated_at:'—',csps:{}};render()};
+x.send();render();
+</script>
+</body></html>
