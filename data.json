@@ -1,122 +1,302 @@
 {
  "csps": {
   "a0a7a0": {
+   "base_bookings": 37,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 3,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0a7f7": {
+   "base_bookings": 28,
+   "base_hit60": false,
+   "base_installs": 4,
+   "base_pct": 14,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b5n8": {
+   "base_bookings": 17,
+   "base_hit60": false,
+   "base_installs": 5,
+   "base_pct": 29,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b5q6": {
+   "base_bookings": 11,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 27,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b6e6": {
+   "base_bookings": 36,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 8,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6g6": {
+   "base_bookings": 39,
+   "base_hit60": false,
+   "base_installs": 6,
+   "base_pct": 15,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b6g9": {
+   "base_bookings": 48,
+   "base_hit60": false,
+   "base_installs": 8,
+   "base_pct": 17,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6h9": {
+   "base_bookings": 21,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 5,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6k9": {
+   "base_bookings": 17,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 6,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6l0": {
+   "base_bookings": 25,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 4,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6m0": {
+   "base_bookings": 26,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 12,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6o5": {
+   "base_bookings": 30,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 7,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6q8": {
+   "base_bookings": 13,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 15,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b6u7": {
+   "base_bookings": 142,
+   "base_hit60": false,
+   "base_installs": 7,
+   "base_pct": 5,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b7d8": {
+   "base_bookings": 22,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 9,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b7i7": {
+   "base_bookings": 15,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 20,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b7j4": {
+   "base_bookings": 11,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 18,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b8o7": {
+   "base_bookings": 12,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 25,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b8r1": {
+   "base_bookings": 13,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 15,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b8u6": {
+   "base_bookings": 23,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 4,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b8z3": {
+   "base_bookings": 12,
+   "base_hit60": false,
+   "base_installs": 5,
+   "base_pct": 42,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b8z4": {
+   "base_bookings": 18,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 11,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b9a6": {
+   "base_bookings": 29,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 7,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b9i9": {
+   "base_bookings": 12,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 8,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b9m8": {
+   "base_bookings": 17,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 12,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b9q0": {
+   "base_bookings": 17,
+   "base_hit60": false,
+   "base_installs": 1,
+   "base_pct": 6,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b9x3": {
+   "base_bookings": 49,
+   "base_hit60": false,
+   "base_installs": 0,
+   "base_pct": 0,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   },
   "a0b9z9": {
+   "base_bookings": 25,
+   "base_hit60": false,
+   "base_installs": 4,
+   "base_pct": 16,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0c0e2": {
+   "base_bookings": 25,
+   "base_hit60": false,
+   "base_installs": 2,
+   "base_pct": 8,
+   "bookings": 0,
+   "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0c0h1": {
+   "base_bookings": 23,
+   "base_hit60": false,
+   "base_installs": 3,
+   "base_pct": 13,
+   "bookings": 0,
+   "installs": 0,
    "rate": 300,
    "status": "not_accepted"
   }
@@ -130,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-10 18:00"
+ "updated_at": "2026-12-10 18:29"
 }
