@@ -23,6 +23,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 WINDOW_DAYS, GRACE_DAYS, PAYOUT_DAY = 30, 3, 34
 TARGET, MIN_BOOKINGS, GUARANTEE = 0.6, 5, 7500
 OFFER_LAST_DAY = os.environ.get("OFFER_LAST_DAY", "2026-12-13")
+OFFER_START = os.environ.get("OFFER_START", "2026-12-11 11:00")   # IST, when the opt-in goes live
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -72,6 +73,31 @@ def load_acceptances(cohort):
     return acc
 
 
+def counts(rows, id_list):
+    """Bookings given and installs per (window kind, CSP). Same booking rules as the programme."""
+    if not rows:
+        return []
+    wv = ",".join("('%s','%s','%s'::TIMESTAMP_TZ,'%s'::TIMESTAMP_TZ,'%s'::TIMESTAMP_TZ)" % (
+        k, c, iso(a), iso(b), iso(g)) for k, c, a, b, g in rows)
+    return query("""
+        WITH w(k, csp, s, e, g) AS (SELECT * FROM VALUES %s),
+        c AS (SELECT EXECUTION_CANDIDATE_ID x, MAX_BY(CSP_ID, UPDATED_AT) csp, MAX_BY(OBJECT_ID, UPDATED_AT) obj,
+                     MAX(INSTALLATION_COMPLETED_AT) done
+              FROM PROD_DB.CSP_TAS_SERVICE_CSP_TAS_SERVICE.INSTALL_EXECUTION_CANDIDATES
+              WHERE _FIVETRAN_ACTIVE = TRUE AND CSP_ID IN (%s) GROUP BY 1),
+        o AS (SELECT EXECUTION_CANDIDATE_ID x, MIN(OCCURRED_AT) t
+              FROM PROD_DB.CSP_TAS_SERVICE_CSP_TAS_SERVICE.INSTALL_STATE_TRANSITION_LOG
+              WHERE TO_STATE = 'AWAITING_CSP_ACCEPTANCE' AND FROM_STATE <> 'AWAITING_CSP_ACCEPTANCE'
+                AND OCCURRED_AT >= DATEADD(day, -1, (SELECT MIN(s) FROM w)) GROUP BY 1),
+        b AS (SELECT w.k, c.csp, c.obj, MIN(c.done) done, MIN(w.g) g, MIN(w.e) e
+              FROM c JOIN o ON o.x = c.x JOIN w ON w.csp = c.csp
+              WHERE o.t >= w.s AND o.t < w.e GROUP BY 1, 2, 3)
+        SELECT k, csp, COUNT(*) bookings,
+               COUNT_IF(done IS NOT NULL AND done < g) installs,
+               COUNT_IF(done IS NOT NULL AND done < e) installs_in_30
+        FROM b GROUP BY 1, 2""" % (wv, id_list))
+
+
 def iso(t):
     return t.strftime("%Y-%m-%d %H:%M:%S %z")
 
@@ -99,36 +125,37 @@ def main():
         QUALIFY ROW_NUMBER() OVER (PARTITION BY CSP_ID ORDER BY CREATED_AT DESC) = 1""" % id_list):
         rates[r["csp_id"]] = int(r["payout_amount_rs"] or 0)
 
-    if win:
-        wv = ",".join("('%s','%s'::TIMESTAMP_TZ,'%s'::TIMESTAMP_TZ,'%s'::TIMESTAMP_TZ)" % (
-            c, iso(w["start"]), iso(w["end"]), iso(w["grace_end"])) for c, w in win.items())
-        for r in query("""
-        WITH w(csp, s, e, g) AS (SELECT * FROM VALUES %s),
-        c AS (SELECT EXECUTION_CANDIDATE_ID x, MAX_BY(CSP_ID, UPDATED_AT) csp, MAX_BY(OBJECT_ID, UPDATED_AT) obj,
-                     MAX(INSTALLATION_COMPLETED_AT) done
-              FROM PROD_DB.CSP_TAS_SERVICE_CSP_TAS_SERVICE.INSTALL_EXECUTION_CANDIDATES
-              WHERE _FIVETRAN_ACTIVE = TRUE AND CSP_ID IN (%s) GROUP BY 1),
-        o AS (SELECT EXECUTION_CANDIDATE_ID x, MIN(OCCURRED_AT) t
-              FROM PROD_DB.CSP_TAS_SERVICE_CSP_TAS_SERVICE.INSTALL_STATE_TRANSITION_LOG
-              WHERE TO_STATE = 'AWAITING_CSP_ACCEPTANCE' AND FROM_STATE <> 'AWAITING_CSP_ACCEPTANCE'
-                AND OCCURRED_AT >= DATEADD(day, -1, (SELECT MIN(s) FROM w)) GROUP BY 1),
-        b AS (SELECT c.csp, c.obj, MIN(o.t) offered, MIN(c.done) done
-              FROM c JOIN o ON o.x = c.x JOIN w ON w.csp = c.csp
-              WHERE o.t >= w.s AND o.t < w.e GROUP BY 1, 2)
-        SELECT b.csp, COUNT(*) bookings,
-               COUNT_IF(b.done IS NOT NULL AND b.done < w.g) installs,
-               COUNT_IF(b.done IS NOT NULL AND b.done < w.e) installs_in_30,
-               MAX(b.offered) last_booking
-        FROM b JOIN w ON w.csp = b.csp GROUP BY 1""" % (wv, id_list)):
-            stats[r["csp"]] = r
+    # windows: "win" = each accepter's own 30 days; "base" = the 30 days before their start
+    # (non-accepters: before the offer opened); "same" = non-accepters from the offer opening to now
+    offer_start = datetime.strptime(OFFER_START, "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+    rows = []
+    for cid in cohort:
+        s0 = win[cid]["start"] if cid in win else offer_start
+        rows.append(("base", cid, s0 - timedelta(days=WINDOW_DAYS), s0, min(s0 + timedelta(days=GRACE_DAYS), max(now, s0))))
+        if cid in win:
+            w = win[cid]
+            rows.append(("win", cid, w["start"], w["end"], w["grace_end"]))
+        elif now > offer_start:
+            rows.append(("same", cid, offer_start, now, now))
+    for r in counts(rows, id_list):
+        stats.setdefault(r["k"], {})[r["csp"]] = r
+
+    def base_of(cid):
+        b = stats.get("base", {}).get(cid, {})
+        bb, bi = int(b.get("bookings") or 0), int(b.get("installs") or 0)
+        return {"base_bookings": bb, "base_installs": bi, "base_pct": round(100.0 * bi / bb) if bb else 0,
+                "base_hit60": bb >= MIN_BOOKINGS and bi >= math.ceil(TARGET * bb)}
 
     out = {}
     for cid in cohort:
         rate = rates.get(cid, 0)
         if cid not in win:
-            out[cid] = {"status": "not_accepted", "rate": rate}
+            sm = stats.get("same", {}).get(cid, {})
+            out[cid] = {"status": "not_accepted", "rate": rate,
+                        "bookings": int(sm.get("bookings") or 0), "installs": int(sm.get("installs") or 0)}
+            out[cid].update(base_of(cid))
             continue
-        w, s = win[cid], stats.get(cid, {})
+        w, s = win[cid], stats.get("win", {}).get(cid, {})
         bk, ins = int(s.get("bookings") or 0), int(s.get("installs") or 0)
         need_total = math.ceil(TARGET * bk) if bk else 0
         need_more = max(0, need_total - ins)
@@ -155,12 +182,24 @@ def main():
             "rate": rate, "earnings": earnings, "passed_so_far": passed,
             "topup_if_passed_now": max(0, GUARANTEE - earnings) if passed else None,
         }
+        out[cid].update(base_of(cid))
     data = {"updated_at": now.strftime("%Y-%m-%d %H:%M"), "offer_last_day": OFFER_LAST_DAY,
             "rules": {"window_days": WINDOW_DAYS, "grace_days": GRACE_DAYS, "payout_day": PAYOUT_DAY,
                       "target": TARGET, "min_bookings": MIN_BOOKINGS, "guarantee": GUARANTEE},
             "csps": out}
     path = os.path.join(HERE, os.environ.get("OUT_FILE", "data.json"))
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+    cols = ["csp_id", "status", "source", "accepted_at", "phase", "day_no", "rate", "base_bookings", "base_installs",
+            "base_pct", "base_hit60", "bookings", "installs", "pct", "need_total", "need_more", "passed_so_far",
+            "earnings", "topup_if_passed_now", "payout_day", "updated_at"]
+    with open(os.path.join(HERE, os.environ.get("CSV_FILE", "status.csv")), "w", newline="", encoding="utf-8") as f:
+        wr = csv.writer(f)
+        wr.writerow(cols)
+        for cid in cohort:
+            v = dict(out[cid], csp_id=cid, updated_at=data["updated_at"])
+            if v["status"] == "not_accepted":
+                v["pct"] = round(100.0 * v["installs"] / v["bookings"]) if v["bookings"] else 0
+            wr.writerow(["" if v.get(c) is None else v.get(c) for c in cols])
     n_acc = sum(1 for v in out.values() if v["status"] == "accepted")
     print("wrote %s · %d CSPs · %d accepted · rates for %d" % (path, len(out), n_acc, len(rates)))
 
