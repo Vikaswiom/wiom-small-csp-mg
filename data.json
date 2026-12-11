@@ -11,7 +11,7 @@
    "status": "not_accepted"
   },
   "a0a7f7": {
-   "base_bookings": 28,
+   "base_bookings": 29,
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 14,
@@ -21,10 +21,10 @@
    "status": "not_accepted"
   },
   "a0b5n8": {
-   "base_bookings": 17,
+   "base_bookings": 18,
    "base_hit60": false,
    "base_installs": 5,
-   "base_pct": 29,
+   "base_pct": 28,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -63,8 +63,8 @@
   "a0b6g9": {
    "base_bookings": 48,
    "base_hit60": false,
-   "base_installs": 8,
-   "base_pct": 17,
+   "base_installs": 10,
+   "base_pct": 21,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -101,10 +101,10 @@
    "status": "not_accepted"
   },
   "a0b6m0": {
-   "base_bookings": 26,
+   "base_bookings": 27,
    "base_hit60": false,
    "base_installs": 3,
-   "base_pct": 12,
+   "base_pct": 11,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -131,7 +131,7 @@
    "status": "not_accepted"
   },
   "a0b6u7": {
-   "base_bookings": 142,
+   "base_bookings": 144,
    "base_hit60": false,
    "base_installs": 7,
    "base_pct": 5,
@@ -151,20 +151,20 @@
    "status": "not_accepted"
   },
   "a0b7i7": {
-   "base_bookings": 15,
+   "base_bookings": 16,
    "base_hit60": false,
    "base_installs": 3,
-   "base_pct": 20,
+   "base_pct": 19,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
   },
   "a0b7j4": {
-   "base_bookings": 11,
+   "base_bookings": 12,
    "base_hit60": false,
    "base_installs": 2,
-   "base_pct": 18,
+   "base_pct": 17,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -175,7 +175,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 25,
-   "bookings": 0,
+   "bookings": 1,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -221,7 +221,7 @@
    "status": "not_accepted"
   },
   "a0b9a6": {
-   "base_bookings": 29,
+   "base_bookings": 30,
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 7,
@@ -251,7 +251,7 @@
    "status": "not_accepted"
   },
   "a0b9q0": {
-   "base_bookings": 17,
+   "base_bookings": 18,
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 6,
@@ -261,7 +261,7 @@
    "status": "not_accepted"
   },
   "a0b9x3": {
-   "base_bookings": 49,
+   "base_bookings": 52,
    "base_hit60": false,
    "base_installs": 0,
    "base_pct": 0,
@@ -271,10 +271,10 @@
    "status": "not_accepted"
   },
   "a0b9z9": {
-   "base_bookings": 25,
+   "base_bookings": 26,
    "base_hit60": false,
    "base_installs": 4,
-   "base_pct": 16,
+   "base_pct": 15,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -283,8 +283,8 @@
   "a0c0e2": {
    "base_bookings": 25,
    "base_hit60": false,
-   "base_installs": 2,
-   "base_pct": 8,
+   "base_installs": 3,
+   "base_pct": 12,
    "bookings": 0,
    "installs": 0,
    "rate": 750,
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-10 18:32"
+ "updated_at": "2026-12-11 11:15"
 }
