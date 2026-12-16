@@ -35,8 +35,8 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 27,
-   "bookings": 3,
-   "installs": 0,
+   "bookings": 4,
+   "installs": 1,
    "rate": 300,
    "status": "not_accepted"
   },
@@ -45,7 +45,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 8,
-   "bookings": 5,
+   "bookings": 8,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -55,8 +55,8 @@
    "base_hit60": false,
    "base_installs": 7,
    "base_pct": 18,
-   "bookings": 5,
-   "installs": 0,
+   "bookings": 6,
+   "installs": 1,
    "rate": 300,
    "status": "not_accepted"
   },
@@ -65,7 +65,7 @@
    "base_hit60": false,
    "base_installs": 10,
    "base_pct": 21,
-   "bookings": 8,
+   "bookings": 13,
    "installs": 1,
    "rate": 750,
    "status": "not_accepted"
@@ -135,8 +135,8 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 22,
-   "installs": 2,
+   "bookings": 28,
+   "installs": 3,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -145,7 +145,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 9,
-   "bookings": 8,
+   "bookings": 9,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -186,7 +186,7 @@
    "base_installs": 3,
    "base_pct": 23,
    "bookings": 11,
-   "installs": 0,
+   "installs": 2,
    "rate": 300,
    "status": "not_accepted"
   },
@@ -225,8 +225,8 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 10,
-   "bookings": 9,
-   "installs": 1,
+   "bookings": 10,
+   "installs": 2,
    "rate": 300,
    "status": "not_accepted"
   },
@@ -235,7 +235,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 8,
-   "bookings": 12,
+   "bookings": 13,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -256,7 +256,7 @@
    "base_installs": 1,
    "base_pct": 6,
    "bookings": 16,
-   "installs": 5,
+   "installs": 6,
    "rate": 300,
    "status": "not_accepted"
   },
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-16 09:08"
+ "updated_at": "2026-12-16 20:46"
 }
