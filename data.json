@@ -5,7 +5,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 3,
-   "bookings": 16,
+   "bookings": 17,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -15,8 +15,8 @@
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 14,
-   "bookings": 12,
-   "installs": 0,
+   "bookings": 13,
+   "installs": 1,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -25,7 +25,7 @@
    "base_hit60": false,
    "base_installs": 6,
    "base_pct": 33,
-   "bookings": 7,
+   "bookings": 8,
    "installs": 2,
    "rate": 750,
    "status": "not_accepted"
@@ -105,7 +105,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 11,
-   "bookings": 36,
+   "bookings": 37,
    "installs": 5,
    "rate": 750,
    "status": "not_accepted"
@@ -135,7 +135,7 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 42,
+   "bookings": 45,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -145,7 +145,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 9,
-   "bookings": 15,
+   "bookings": 16,
    "installs": 1,
    "rate": 750,
    "status": "not_accepted"
@@ -165,7 +165,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 17,
-   "bookings": 8,
+   "bookings": 9,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -185,7 +185,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 23,
-   "bookings": 17,
+   "bookings": 19,
    "installs": 3,
    "rate": 750,
    "status": "not_accepted"
@@ -245,7 +245,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 12,
-   "bookings": 6,
+   "bookings": 7,
    "installs": 2,
    "rate": 750,
    "status": "not_accepted"
@@ -265,7 +265,7 @@
    "base_hit60": false,
    "base_installs": 0,
    "base_pct": 0,
-   "bookings": 18,
+   "bookings": 19,
    "installs": 0,
    "rate": 300,
    "status": "not_accepted"
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-20 07:17"
+ "updated_at": "2026-12-20 13:24"
 }
