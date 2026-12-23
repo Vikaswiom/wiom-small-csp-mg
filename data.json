@@ -15,7 +15,7 @@
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 14,
-   "bookings": 14,
+   "bookings": 15,
    "installs": 1,
    "rate": 750,
    "status": "not_accepted"
@@ -35,7 +35,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 27,
-   "bookings": 7,
+   "bookings": 8,
    "installs": 1,
    "rate": 300,
    "status": "not_accepted"
@@ -65,8 +65,8 @@
    "base_hit60": false,
    "base_installs": 10,
    "base_pct": 21,
-   "bookings": 22,
-   "installs": 5,
+   "bookings": 23,
+   "installs": 6,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -85,7 +85,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 6,
-   "bookings": 7,
+   "bookings": 8,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -105,8 +105,8 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 11,
-   "bookings": 54,
-   "installs": 7,
+   "bookings": 56,
+   "installs": 8,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -126,7 +126,7 @@
    "base_installs": 4,
    "base_pct": 31,
    "bookings": 13,
-   "installs": 7,
+   "installs": 8,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -135,7 +135,7 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 62,
+   "bookings": 64,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -185,7 +185,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 23,
-   "bookings": 19,
+   "bookings": 20,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -216,7 +216,7 @@
    "base_installs": 2,
    "base_pct": 11,
    "bookings": 7,
-   "installs": 3,
+   "installs": 4,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -225,7 +225,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 10,
-   "bookings": 33,
+   "bookings": 34,
    "installs": 3,
    "rate": 300,
    "status": "not_accepted"
@@ -235,7 +235,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 8,
-   "bookings": 19,
+   "bookings": 20,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -245,7 +245,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 12,
-   "bookings": 11,
+   "bookings": 14,
    "installs": 2,
    "rate": 750,
    "status": "not_accepted"
@@ -265,7 +265,7 @@
    "base_hit60": false,
    "base_installs": 0,
    "base_pct": 0,
-   "bookings": 27,
+   "bookings": 29,
    "installs": 0,
    "rate": 300,
    "status": "not_accepted"
@@ -285,8 +285,8 @@
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 16,
-   "bookings": 3,
-   "installs": 1,
+   "bookings": 4,
+   "installs": 3,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-23 12:33"
+ "updated_at": "2026-12-23 20:18"
 }
