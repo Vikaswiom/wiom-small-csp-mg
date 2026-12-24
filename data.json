@@ -5,7 +5,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 3,
-   "bookings": 20,
+   "bookings": 21,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -36,8 +36,8 @@
    "base_installs": 3,
    "base_pct": 27,
    "bookings": 8,
-   "installs": 1,
-   "rate": 300,
+   "installs": 2,
+   "rate": 750,
    "status": "not_accepted"
   },
   "a0b6e6": {
@@ -45,7 +45,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 8,
-   "bookings": 10,
+   "bookings": 11,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -105,7 +105,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 11,
-   "bookings": 57,
+   "bookings": 58,
    "installs": 8,
    "rate": 750,
    "status": "not_accepted"
@@ -125,7 +125,7 @@
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 31,
-   "bookings": 13,
+   "bookings": 14,
    "installs": 8,
    "rate": 750,
    "status": "not_accepted"
@@ -135,7 +135,7 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 64,
+   "bookings": 66,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -185,7 +185,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 23,
-   "bookings": 20,
+   "bookings": 21,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -225,7 +225,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 10,
-   "bookings": 34,
+   "bookings": 35,
    "installs": 3,
    "rate": 300,
    "status": "not_accepted"
@@ -246,7 +246,7 @@
    "base_installs": 2,
    "base_pct": 12,
    "bookings": 14,
-   "installs": 2,
+   "installs": 3,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -265,7 +265,7 @@
    "base_hit60": false,
    "base_installs": 0,
    "base_pct": 0,
-   "bookings": 29,
+   "bookings": 31,
    "installs": 0,
    "rate": 300,
    "status": "not_accepted"
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-24 06:49"
+ "updated_at": "2026-12-24 14:10"
 }
