@@ -5,7 +5,7 @@
    "base_hit60": false,
    "base_installs": 1,
    "base_pct": 3,
-   "bookings": 21,
+   "bookings": 22,
    "installs": 0,
    "rate": 750,
    "status": "not_accepted"
@@ -35,7 +35,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 27,
-   "bookings": 9,
+   "bookings": 10,
    "installs": 2,
    "rate": 750,
    "status": "not_accepted"
@@ -65,7 +65,7 @@
    "base_hit60": false,
    "base_installs": 10,
    "base_pct": 21,
-   "bookings": 25,
+   "bookings": 26,
    "installs": 6,
    "rate": 750,
    "status": "not_accepted"
@@ -86,7 +86,7 @@
    "base_installs": 1,
    "base_pct": 6,
    "bookings": 10,
-   "installs": 0,
+   "installs": 1,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -125,8 +125,8 @@
    "base_hit60": false,
    "base_installs": 4,
    "base_pct": 31,
-   "bookings": 15,
-   "installs": 8,
+   "bookings": 17,
+   "installs": 9,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -135,8 +135,8 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 77,
-   "installs": 4,
+   "bookings": 81,
+   "installs": 5,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -145,7 +145,7 @@
    "base_hit60": false,
    "base_installs": 2,
    "base_pct": 9,
-   "bookings": 22,
+   "bookings": 23,
    "installs": 2,
    "rate": 750,
    "status": "not_accepted"
@@ -186,7 +186,7 @@
    "base_installs": 3,
    "base_pct": 23,
    "bookings": 24,
-   "installs": 4,
+   "installs": 5,
    "rate": 750,
    "status": "not_accepted"
   },
@@ -225,7 +225,7 @@
    "base_hit60": false,
    "base_installs": 3,
    "base_pct": 10,
-   "bookings": 40,
+   "bookings": 42,
    "installs": 4,
    "rate": 300,
    "status": "not_accepted"
@@ -265,7 +265,7 @@
    "base_hit60": false,
    "base_installs": 0,
    "base_pct": 0,
-   "bookings": 35,
+   "bookings": 37,
    "installs": 0,
    "rate": 300,
    "status": "not_accepted"
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-26 15:11"
+ "updated_at": "2026-12-26 21:43"
 }
