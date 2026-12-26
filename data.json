@@ -135,7 +135,7 @@
    "base_hit60": false,
    "base_installs": 9,
    "base_pct": 6,
-   "bookings": 72,
+   "bookings": 73,
    "installs": 4,
    "rate": 750,
    "status": "not_accepted"
@@ -310,5 +310,5 @@
   "target": 0.6,
   "window_days": 30
  },
- "updated_at": "2026-12-25 23:07"
+ "updated_at": "2026-12-26 08:22"
 }
